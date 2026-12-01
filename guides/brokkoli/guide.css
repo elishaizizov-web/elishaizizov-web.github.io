@@ -55,3 +55,24 @@
   .broccoli-guide .guide-intro { grid-template-columns: minmax(0, 1fr); }
   .broccoli-art { width: min(100%, 13rem); }
 }
+
+.broccoli-byline { margin-block: .9rem .25rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.static-motion) .broccoli-figure.scroll-in-visible .broccoli-lens {
+    animation: broccoli-lens-approach 1.15s .2s ease-out both;
+  }
+  :root:not(.static-motion) .broccoli-figure.scroll-in-visible .broccoli-lens i {
+    animation: broccoli-detail-reveal .55s .85s ease-out both;
+  }
+}
+
+@keyframes broccoli-lens-approach {
+  from { transform: translate(-31%, -12%) scale(.78); }
+  to { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes broccoli-detail-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
