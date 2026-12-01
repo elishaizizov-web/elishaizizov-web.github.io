@@ -1,0 +1,57 @@
+.broccoli-guide .guide-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+}
+.broccoli-jump { display: inline-flex; align-items: center; min-height: 44px; }
+.broccoli-figure { margin: 0; text-align: center; }
+.broccoli-figure figcaption { color: #def2ff; font-size: .9rem; }
+.broccoli-art { position: relative; width: min(100%, 19rem); aspect-ratio: 1.5; margin: auto; }
+.broccoli-stem {
+  position: absolute; top: 43%; left: 32%; width: 35%; height: 48%;
+  background: #badb93; clip-path: polygon(0 0,100% 0,70% 50%,72% 100%,30% 100%,30% 53%);
+}
+.broccoli-crown { position: absolute; inset: 9% 9% 35%; }
+.broccoli-crown i {
+  position: absolute; width: 42%; aspect-ratio: 1;
+  border: 2px solid #78a76e; border-radius: 48%;
+  background: radial-gradient(circle at 30% 25%, #7eac6c 2px, transparent 3px) 0 0/10px 10px, #3c674c;
+}
+.broccoli-crown i:nth-child(1) { left: 0; top: 22%; }
+.broccoli-crown i:nth-child(2) { left: 16%; top: 2%; }
+.broccoli-crown i:nth-child(3) { left: 34%; top: 20%; }
+.broccoli-crown i:nth-child(4) { left: 48%; top: 0; }
+.broccoli-crown i:nth-child(5) { right: 0; top: 31%; }
+.broccoli-lens {
+  position: absolute; right: 5%; top: 23%; width: 36%; aspect-ratio: 1;
+  border: .22rem solid #e8f7ff; border-radius: 50%;
+  background: radial-gradient(circle, #608b59 22%, transparent 25%) 0 0/22px 22px, #284b3c;
+}
+.broccoli-lens::after {
+  content: ""; position: absolute; left: 84%; top: 91%; width: 38%; height: 6%;
+  transform: rotate(45deg); transform-origin: left center; background: #e8f7ff; border-radius: 1rem;
+}
+.broccoli-lens i {
+  position: absolute; inset: 35% 44% 34% 43%; border: 2px solid #ffe4a3;
+  background: #c58f44; border-radius: 50% 50% 42% 42%; transform: rotate(24deg);
+}
+.broccoli-reading { width: min(100% - 40px, 760px); margin: 1.5rem auto; }
+.broccoli-reading section:first-child { border-top: 0; }
+.broccoli-stat {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem;
+  padding: clamp(1rem, 4vw, 2rem); background: var(--guide-wash); border-radius: 12px;
+}
+.broccoli-stat p { display: flex; align-items: center; gap: 1rem; margin: 0; }
+.broccoli-stat strong { font-size: clamp(2.75rem, 8vw, 4rem); line-height: 1; color: var(--guide-night); }
+.broccoli-dots {
+  width: 120px; height: 50px;
+  background: radial-gradient(circle, #124274 2px, transparent 2.5px) 0 0/10px 10px;
+}
+.broccoli-method li { padding-left: .35rem; }
+.broccoli-guide .guide-notice { margin-top: 1.25rem; padding: 1.1rem; }
+.broccoli-guide .guide-notice p { margin-bottom: 0; }
+@media (max-width: 720px) {
+  .broccoli-guide .guide-intro { grid-template-columns: minmax(0, 1fr); }
+  .broccoli-art { width: min(100%, 13rem); }
+}
