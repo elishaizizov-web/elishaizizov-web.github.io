@@ -96,3 +96,16 @@
 @media (max-width: 550px) {
   .broccoli-method img { float: none; width: 100%; max-width: 24rem; margin: 0 0 .65rem; }
 }
+
+.broccoli-closeup { margin: 1.25rem 0 1.5rem; }
+.broccoli-closeup img {
+  display: block;
+  width: min(100%, 33rem);
+  height: auto;
+  border-radius: .65rem;
+}
+.broccoli-closeup figcaption {
+  max-width: 46ch;
+  margin-top: .5rem;
+  font-size: .9rem;
+}
