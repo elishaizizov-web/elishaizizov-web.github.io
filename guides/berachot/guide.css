@@ -1,0 +1,60 @@
+.berachot .guide-intro p { max-width: 46ch; }
+.berachot-reading { width: min(100% - 40px, 760px); margin: 1.5rem auto; }
+.berachot label { display: block; font-weight: 650; margin-top: .9rem; }
+.berachot input, .berachot select, .berachot button {
+  min-height: 44px; padding: .55rem .75rem; border: 1px solid var(--guide-link); border-radius: .55rem;
+  font: inherit; color: var(--guide-night); background: white; max-width: 100%; box-sizing: border-box;
+}
+.berachot input, .berachot select { width: 100%; }
+.berachot button { cursor: pointer; margin: .25rem .4rem .25rem 0; }
+.berachot button:hover { background: var(--guide-wash); }
+.berachot .result { margin-top: 1.25rem; padding: 1.1rem; background: var(--guide-wash); border-radius: .65rem; }
+.berachot .hebrew { font-size: 1.45rem; line-height: 1.8; margin-block: .5rem; }
+.berachot .result h3, .berachot .result h4 { margin: .65rem 0 .4rem; }
+.berachot summary { padding-block: .65rem; cursor: pointer; }
+
+.berachot .guide-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(9rem, 2fr);
+  align-items: center;
+  gap: 1rem;
+}
+.berachot-table {
+  position: relative;
+  width: min(100%, 17rem);
+  aspect-ratio: 2.45;
+  justify-self: center;
+  border-bottom: 1px solid #a1d3eb;
+}
+.berachot-table span { position: absolute; bottom: .4rem; }
+.table-loaf {
+  left: 4%; width: 43%; height: 45%;
+  display: flex; justify-content: center; gap: 12%; padding-top: 6%; box-sizing: border-box;
+  background: #e7bd80; border-radius: 50% 50% .55rem .55rem;
+}
+.table-loaf i { width: 4%; height: 52%; background: #92643b; border-radius: .2rem; transform: rotate(24deg); }
+.table-apple {
+  left: 51%; width: 20%; height: 40%; border-radius: 46% 52% 43% 46%; background: #e6a894;
+}
+.table-apple::before {
+  content: ""; position: absolute; left: 50%; bottom: 94%; width: 38%; height: 28%;
+  background: #b7d5a5; border-radius: 95% 0; transform: rotate(-15deg);
+}
+.table-cup {
+  right: 4%; width: 18%; height: 68%; background: #c8e8f7;
+  clip-path: polygon(0 0,100% 0,91% 36%,72% 54%,55% 60%,55% 92%,79% 92%,79% 100%,21% 100%,21% 92%,45% 92%,45% 60%,28% 54%,9% 36%);
+}
+@media (max-width: 720px) {
+  .berachot .guide-intro { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+  .berachot-table { justify-self: start; width: min(100%, 10rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .berachot-table span { animation: berachot-appear .6s ease-out both; }
+  .berachot-table .table-apple { animation-delay: .12s; }
+  .berachot-table .table-cup { animation-delay: .24s; }
+  .berachot .result { animation: berachot-appear .26s ease-out both; }
+}
+@keyframes berachot-appear {
+  from { opacity: 0; transform: translateY(.6rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
