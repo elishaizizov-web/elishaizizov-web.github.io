@@ -36,8 +36,12 @@ const groups = [
     ['Wein'], ['Traubensaft'],
   ]],
 ];
-const foods = groups.flatMap(([first, last, source, reason, names]) =>
-  names.map(([name, ...aliases]) => ({name, aliases, first, last, source, reason})));
+function expandGroups(foodGroups, reference) {
+  return foodGroups.flatMap(([first, last, source, reason, names]) =>
+    names.map(([name, ...aliases]) => ({name, aliases, first, last, source, reason, reference})));
+}
+
+const foods = [...expandGroups(groups), ...expandGroups(everydayGroups, ouFoodGuide)];
 foods.push(
   {name:'Sufganija (frittiert)', aliases:['Sufganiyah','Sufgania','Sufganija','Sufganijot','Sufganiyot','Berliner','Krapfen','Berliner Pfannkuchen','Chanukka Krapfen'], question:'Wie wurde der Krapfen zubereitet?', options:[
     {label:'Klassisch in Öl frittiert', first:'mezonot', last:'michya', source:'168:13', reason:'Beim klassischen süßen Chanukka-Krapfen wird der Teig in Öl frittiert. Das gezeigte Ergebnis gilt für den üblichen Krapfen aus Getreideteig.', reference:['Meshiv, Sufganija','https://meshiv.co.il/en/shelot_vetshuvot/what-blessing-is-recited-on-a-sufganiyah/']},
@@ -74,6 +78,8 @@ foods.push(
   ]},
   {name:'Süße Challa', aliases:['suesse challah','süßer Hefezopf','Hefezopf'], note:'Wie stark schmeckt die Süße im Teig, und isst du die Challa als Mahlzeit? Schulchan Aruch und Rema 168:6–7 setzen bei süßem Teig unterschiedliche Maßstäbe. Die konkreten Fälle sind noch in Prüfung.'},
 );
+
+foods.push(...everydayCases);
 
 const field = document.querySelector('#food');
 const tradition = document.querySelector('#tradition');
