@@ -1129,3 +1129,17 @@ dd{margin:0}
 .wochenplan h2 { margin: .65rem 0; }
 .wochenplan ul { padding: 0; margin: 0; list-style: none; }
 .wochenplan li { padding: .85rem 0; border-bottom: 1px solid #c9c2b3; }
+
+/* Static pages with the original navigation */
+body:has(.top .nav-community.pending) {
+  --ink:#081c33; --paper:#faf8f3; --panel:#eaf1ee; --pale:#e5cc98;
+}
+body:has(.top .nav-community.pending) :is(.top,.site-footer) { background:#081c33; color:#fffaf0; border:0 }
+body:has(.top .nav-community.pending) :is(.top,.site-footer) a { text-decoration:none }
+body:has(.top .nav-community.pending) :is(.top,.site-footer) a:focus-visible { outline-color:white }
+body:has(.top .nav-community.pending) .brand img { content:url(/assets/brand-mark-night.svg) }
+body:has(.top .nav-community.pending) .footer-label { color:#e5cc98 }
+body:has(.top .nav-community.pending) .simple { width:min(calc(100% - 40px),780px);overflow-wrap:anywhere }
+body:has(.top .nav-community.pending) .contact-box { background:transparent;padding:0 }
+body:has(.top .nav-community.pending) .simple :is(input,textarea) { background:white;border:1px solid #7990aa;border-radius:10px }
+body:has(.top .nav-community.pending) .button { border-radius:999px }

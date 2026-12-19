@@ -5,22 +5,6 @@ const fixedMotion = localPreview && options.get('bewegung') === 'aus';
 document.documentElement.classList.toggle('preview', development);
 document.documentElement.classList.toggle('static-motion', fixedMotion);
 
-const communityInvite = 'https://chat.whatsapp.com/FBDpMKzc82RFgZtLysJnXh?mode=gi_t';
-if (communityInvite) {
-  for (const placeholder of document.querySelectorAll('.pending')) {
-    const invite = document.createElement('a');
-    const inMenu = placeholder.classList.contains('nav-community');
-    const inFooter = placeholder.classList.contains('footer-community');
-    if (inMenu) invite.className = 'nav-community';
-    else if (!inFooter) invite.className = 'button button-light';
-    if (!inMenu) invite.classList.add('whatsapp-link');
-    invite.href = communityInvite;
-    invite.textContent = placeholder.firstChild.textContent;
-    placeholder.replaceWith(invite);
-  }
-  document.querySelector('.community')?.classList.add('community-connected');
-}
-
 const guideSearch = document.querySelector('#guide-search');
 if (guideSearch) {
   const input = guideSearch.querySelector('input');
@@ -285,7 +269,7 @@ if (openingPortrait && !fixedMotion) {
       const storyProgress = Math.min(1, Math.max(0, (.85 - story.getBoundingClientRect().top / innerHeight) / .65));
       storyPortrait.style.setProperty('--story-scale', (.96 + .04 * storyProgress).toFixed(4));
     }
-    openingPortrait.style.setProperty('--portrait-scale', (.94 + .06 * progress).toFixed(4));
+    openingPortrait.style.setProperty('--portrait-scale', (.95 + .05 * progress).toFixed(4));
   }
   function queuePortraitUpdate() {
     if (!frame) frame = requestAnimationFrame(updatePortraitScale);
@@ -305,22 +289,23 @@ if (openingPortrait && !fixedMotion) {
 
 const bridgeScene = document.querySelector('.bridge-scene');
 if (bridgeScene && !fixedMotion) {
-  const steps = bridgeScene.querySelectorAll('.bridge-steps > li');
-  const narrowRoute = bridgeScene.querySelector('.bridge-route-narrow');
+  const train = bridgeScene.querySelector('#night-train');
+  const steps = [...bridgeScene.querySelectorAll('.bridge-steps li')];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let scheduled = false;
   function drawBridge() {
     scheduled = false;
     if (motion.matches) return;
-    const top = bridgeScene.getBoundingClientRect().top;
-    const stacked = narrowRoute.getBoundingClientRect().width > 0;
-    const start = window.innerHeight * .85;
-    const end = stacked
-      ? steps[2].getBoundingClientRect().top - top + window.innerHeight * .25
-      : window.innerHeight * .48;
-    const progress = Math.max(0, Math.min(1, (start - top) / end));
-    bridgeScene.style.setProperty('--remaining', (1 - progress).toFixed(4));
-    bridgeScene.dataset.reading = '';
+    const rect = bridgeScene.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > innerHeight) return;
+    const first = steps[0].getBoundingClientRect();
+    const last = steps[steps.length - 1].getBoundingClientRect();
+    const start = first.top + first.height * .28;
+    const end = last.top + last.height * .65;
+    const progress = Math.max(0, Math.min(1, (innerHeight * .63 - start) / Math.max(1, end - start)));
+    train.setAttribute('transform', 'translate(' + (100 + 565 * progress).toFixed(1) + ' 0)');
+    const active = Math.round(progress * (steps.length - 1));
+    steps.forEach((step, index) => step.classList.toggle('reading-now', index === active));
   }
   function queueBridge() {
     if (!scheduled && !motion.matches) {
@@ -329,10 +314,12 @@ if (bridgeScene && !fixedMotion) {
     }
   }
   function syncBridge() {
-    bridgeScene.removeAttribute('data-reading');
     window.removeEventListener('scroll', queueBridge);
-    if (!motion.matches) {
-      window.addEventListener('scroll', queueBridge, {passive: true});
+    if (motion.matches) {
+      train.setAttribute('transform', 'translate(420 0)');
+      steps.forEach(step => step.classList.remove('reading-now'));
+    } else {
+      window.addEventListener('scroll', queueBridge, {passive:true});
       drawBridge();
     }
   }

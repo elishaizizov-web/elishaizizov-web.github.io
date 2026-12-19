@@ -43,9 +43,9 @@ let lighting = [];
 function startLights() {
   lighting.forEach(animation => animation.cancel());
   lighting = [];
-  pauseLights.hidden = reducedMotion.matches;
+  pauseLights.hidden = reducedMotion.matches || typeof flames[0]?.animate !== 'function';
   pauseLights.textContent = 'Animation pausieren';
-  if (reducedMotion.matches) return;
+  if (pauseLights.hidden) return;
   lighting = flames.map(flame => {
     const ignition = (0.65 + parseFloat(flame.style.getPropertyValue('--on'))) / 9;
     return flame.animate([
