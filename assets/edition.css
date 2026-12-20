@@ -33,16 +33,47 @@ header.top nav a:hover,.site-footer a:hover{color:var(--sky)}
   .hero-action{padding-inline:16px}
 }
 @media(max-width:365px){.hero-action .button{font-size:.86rem;padding-inline:.55rem}}
-@media(min-width:600px) and (max-width:849px){
-  .hero-portrait{width:min(100%,360px)}
-  .hero-action{padding-left:22px}
-  .hero-action .button{padding-inline:.75rem}
+/* Keep the subject inside the right column, including during zoom.
+   The source has transparent margins of 16.6% and 14.3%. */
+@media (min-width:600px), (orientation:landscape) {
+  .hero-portrait {
+    position:relative;
+    width:100%;
+    min-width:0;
+    height:clamp(320px,47vw,650px);
+    align-self:end;
+  }
+  .hero-portrait img {
+    position:absolute;
+    bottom:0;
+    left:-12%;
+    width:121%;
+    max-width:none;
+    height:calc(100% - 24px);
+    object-fit:contain;
+    object-position:center bottom;
+  }
 }
-@media(min-width:850px){
-  .home-theme .hero-band .hero{align-items:end;grid-template-rows:1fr auto}
-  .home-theme .hero-copy{align-self:center}
-  .home-theme .hero-action{padding-top:1rem}
-  .hero-portrait{height:clamp(480px,48vw,595px)}
+@media (min-width:600px) and (max-width:849px) {
+  .hero-action { padding-left:22px; }
+  .hero-action .button { padding-inline:.75rem; }
+}
+@media (min-width:850px) {
+  .home-theme .hero-band .hero {
+    width:min(100%,1320px);
+    grid-template-columns:minmax(0,55%) minmax(0,45%);
+    grid-template-rows:1fr auto;
+    align-items:end;
+  }
+  .home-theme .hero-copy { align-self:center; }
+  .home-theme .hero-action { padding-top:1rem; }
+  .hero-portrait {
+    height:clamp(465px,min(51vw,82svh),650px);
+  }
+}
+@media (max-width:599px) and (orientation:landscape) {
+  .hero-portrait { height:46vw; }
+  .home-theme .hero-action { background:var(--navy); }
 }
 .everyday-questions{padding-block:var(--space);background:var(--sheet)}
 .everyday-questions .wrap{width:min(calc(100% - 40px),54rem);margin-inline:auto}
@@ -57,21 +88,65 @@ header.top nav a:hover,.site-footer a:hover{color:var(--sky)}
 .everyday-questions summary::after{width:16px;height:16px}
 .everyday-questions .answer{background:transparent;padding:0;max-width:64ch;letter-spacing:normal;margin-top:0}
 .everyday-questions .answer a,.bridge li a{color:var(--blue);min-height:44px;display:inline-flex;align-items:center}
-.story.dark .story-grid{display:grid;grid-template-columns:55% 45%;padding:0;align-items:center;width:min(100%,1200px);margin:auto}
-.story .story-portrait{grid-area:1/2;align-self:end;width:min(100%,365px);margin:0;float:none;mask-image:linear-gradient(black 80%,transparent 100%)}
-.story .bio-title{grid-area:1/1;padding:1.4rem 0 1rem 20px}
-.bio-title p{color:#d0f0ff;font-size:.95rem;line-height:1.45}
-.story.dark .story-copy{grid-column:1/-1;grid-row:2;padding:1.3rem 20px 2.2rem}
-.story .story-copy p{max-width:65ch}
-.story .story-copy p+p{margin-top:1rem}
-@media(min-width:650px){
-  .story.dark .story-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:auto auto;align-content:center}
-  .story .story-portrait{grid-row:1/3;align-self:end;mask-image:none}
-  .story .bio-title{align-self:end;padding:var(--space) 1rem 0 clamp(24px,5vw,70px)}
-  .story.dark .story-copy{grid-column:1;align-self:start;padding:1.32rem 1rem var(--space) clamp(24px,5vw,70px)}
-  .story.dark{background:radial-gradient(ellipse 75% 115% at 92% 78%,#2f95bf,#124575 49%,var(--navy) 78%)}
+/* The source photo ends at the right shoulder. Blend the suit into
+   the backdrop, keeping the hair, ears and face fully opaque. */
+.story.dark .story-grid {
+  display:grid;
+  grid-template-columns:55% 45%;
+  padding:0;
+  align-items:center;
+  width:min(100%,1320px);
+  margin:auto;
 }
-@media(min-width:650px) and (max-width:930px){.story .story-portrait{align-self:center;mask-image:linear-gradient(black 80%,transparent)}}
+.story .story-portrait {
+  grid-area:1/2;
+  align-self:center;
+  justify-self:center;
+  width:100%;
+  max-width:295px;
+  height:auto;
+  margin:0;
+  float:none;
+  object-fit:contain;
+  mask-image:linear-gradient(black 80%,transparent);
+}
+.story .bio-title { grid-area:1/1; padding:1.4rem 0 1rem 20px; }
+.bio-title h2 { text-wrap:balance; }
+.bio-title p { color:#d0f0ff; font-size:.95rem; line-height:1.45; }
+.story.dark .story-copy { grid-area:2/1/3/-1; padding:1.3rem 20px 2.2rem; }
+.story .story-copy p { max-width:65ch; }
+.story .story-copy p+p { margin-top:1rem; }
+@media (min-width:650px) {
+  .story.dark .story-grid {
+    grid-template-columns:minmax(0,58%) minmax(0,42%);
+    grid-template-rows:auto auto;
+    padding-inline:clamp(28px,4vw,56px);
+  }
+  .story .story-portrait {
+    grid-row:1/3;
+    width:min(100%,440px);
+    max-width:none;
+    align-self:end;
+    --suit-fade:radial-gradient(ellipse 75% 150% at 24% 31%,black 79%,transparent 100%);
+    -webkit-mask-image:var(--suit-fade);
+    mask-image:var(--suit-fade);
+  }
+  .story .bio-title { align-self:end; padding:var(--space) 1rem 0 0; }
+  .story.dark .story-copy {
+    grid-column:1;
+    align-self:start;
+    padding:1.32rem 1rem var(--space) 0;
+  }
+}
+@media (min-width:650px) and (max-width:1023px) {
+  .story .story-portrait {
+    align-self:center;
+    -webkit-mask-image:var(--suit-fade),linear-gradient(black 80%,transparent);
+    -webkit-mask-composite:source-in;
+    mask-image:var(--suit-fade),linear-gradient(black 80%,transparent);
+    mask-composite:intersect;
+  }
+}
 .bridge.wrap{padding-bottom:var(--space)}
 .bridge-heading{padding-top:var(--space)}
 .bridge-heading::before{display:none}
@@ -236,7 +311,7 @@ header.top nav a:hover,.site-footer a:hover{color:var(--sky)}
   .hero-portrait::after{background:linear-gradient(transparent,var(--navy))}
 }
 @media(max-width:700px){.home-theme .hero-action .button-light::after{display:none}}
-:root:not(.klassik) .story.dark{background:radial-gradient(ellipse 66% 110% at 90% 64%,#387d80,#124658 47%,var(--navy) 90%)}
+:root:not(.klassik) .story.dark{background-color:#081c33;background-image:radial-gradient(ellipse 66% 110% at 79% 64%,#387d80,#124658 47%,#081c33 90%)}
 @media(max-width:649px){
   :root:not(.klassik) .story.dark{background:radial-gradient(ellipse 78% 310px at 89% 164px,#387d80,#124658 47%,var(--navy))}
 }

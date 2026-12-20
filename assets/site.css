@@ -883,14 +883,14 @@ dd{margin:0}
 
 @media (prefers-reduced-motion: no-preference) {
   :root:not(.static-motion) [data-scroll-in].scroll-in-visible {
-    animation: home-scroll-in .48s ease-out both;
+    animation: home-scroll-in .6s cubic-bezier(.2,.7,.25,1) both;
     animation-delay: var(--scroll-in-delay, 0ms);
   }
   .home-theme .questions details:nth-child(2) { --scroll-in-delay: 55ms; }
   .home-theme .questions details:nth-child(3) { --scroll-in-delay: 110ms; }
 }
 @keyframes home-scroll-in {
-  from { opacity: .65; transform: translateY(12px); }
+  from { opacity: .55; transform: translateY(clamp(12px, 2vw, 24px)); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -1083,7 +1083,8 @@ dd{margin:0}
 @media (prefers-reduced-motion: no-preference) {
   :root:not(.static-motion) .hero-portrait img {
     transform-origin: center bottom;
-    transform: scale(var(--portrait-scale, .94));
+    transform: scale(var(--portrait-scale, .95));
+    transition: transform .24s ease-out;
   }
 }
 
@@ -1104,8 +1105,9 @@ dd{margin:0}
 
 @media (prefers-reduced-motion: no-preference) {
   :root:not(.static-motion) .story-portrait {
-    scale: var(--story-scale, 1);
-    transform-origin: right bottom;
+    transform: scale(var(--story-scale, 1));
+    transition: transform .28s ease-out;
+    transform-origin: center bottom;
   }
 }
 

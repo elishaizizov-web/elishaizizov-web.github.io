@@ -264,12 +264,14 @@ if (openingPortrait && !fixedMotion) {
   let frame = 0;
   function updatePortraitScale() {
     frame = 0;
-    const progress = Math.min(1, Math.max(0, window.scrollY / 180));
+    const range = Math.min(300, openingPortrait.clientHeight * .52);
+    const progress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, range)));
+    const wide = window.innerWidth >= 600;
+    openingPortrait.style.setProperty('--portrait-scale', (1 - (wide ? .09 : .05) * (1 - progress)).toFixed(4));
     if (storyPortrait) {
-      const storyProgress = Math.min(1, Math.max(0, (.85 - story.getBoundingClientRect().top / innerHeight) / .65));
-      storyPortrait.style.setProperty('--story-scale', (.96 + .04 * storyProgress).toFixed(4));
+      const storyProgress = Math.min(1, Math.max(0, 1 - story.getBoundingClientRect().top / innerHeight));
+      storyPortrait.style.setProperty('--story-scale', (1 - (wide ? .10 : .04) * (1 - storyProgress)).toFixed(4));
     }
-    openingPortrait.style.setProperty('--portrait-scale', (.95 + .05 * progress).toFixed(4));
   }
   function queuePortraitUpdate() {
     if (!frame) frame = requestAnimationFrame(updatePortraitScale);
