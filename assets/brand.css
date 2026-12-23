@@ -470,3 +470,22 @@ body .signup{border-top:0}
  .end .foot-grid nav strong{margin-bottom:4px}
  .end .brief h2{font-size:clamp(26px,7vw,34px);max-width:24ch}
 }
+
+@media(min-width:851px){
+ .opening .wrap>img{width:min(96%,475px,62vh);justify-self:end}
+ .opening .river{opacity:.83;background-size:auto 90%}
+ .continuum .portraitBand .pair,.biography .bio-story{grid-template-columns:minmax(0,1fr) min(28vw,440px,47vh)}
+ .continuum .portrait-frame::before,.biography .bio-frame::before{inset:-12% -25% -2% -105%;opacity:.73}
+ .continuum .facts{max-width:45ch}
+ .biography .bio-text{max-width:64ch}
+}
+.opening .cta a.pill:last-child{width:auto;text-decoration:none;grid-column:auto}
+@media(min-width:851px){
+ .opening .river{mask-image:linear-gradient(90deg,transparent 31%,#0002 46%,black 68%)}
+ .opening .wrap>img{width:min(96%,475px,clamp(340px,62vh,475px))}
+ .continuum .portraitBand .pair,.biography .bio-story{grid-template-columns:minmax(0,1fr) min(28vw,440px,clamp(270px,47vh,440px))}
+}
+@media(min-width:1500px){
+ .opening .wrap{width:min(78vw,1440px)}
+ .opening .wrap>img{justify-self:center;width:min(510px,63vh)}
+}
