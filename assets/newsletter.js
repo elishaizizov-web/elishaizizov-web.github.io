@@ -1,5 +1,7 @@
 (() => {
- const form=document.querySelector('.signup'), email=form.elements.email, button=form.querySelector('button'), status=form.querySelector('[role=status]');
+ for (const form of document.querySelectorAll('form.signup')) {
+ const email=form.elements.email, button=form.querySelector('button'), status=form.querySelector('[role=status]');
+ const label=button.textContent;
  form.noValidate=true;
  button.disabled=false;
  form.addEventListener('submit',async e=>{
@@ -25,7 +27,8 @@
    }catch{
      status.textContent='Die Anmeldung ist gerade nicht möglich. Bitte versuche es später erneut.';
    }finally{
-     button.disabled=false;button.textContent='Anmelden';status.focus();
+     button.disabled=false;button.textContent=label;status.focus();
    }
  });
+ }
 })();

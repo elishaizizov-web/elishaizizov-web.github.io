@@ -243,7 +243,7 @@ if (everydayQuestions.length && 'IntersectionObserver' in window && !fixedMotion
     observer?.disconnect();
     everydayQuestions.forEach(question => question.classList.remove('in-focus'));
     if (motionPreference.matches) return;
-    const margin = Math.floor(document.documentElement.clientHeight / 2) - 1;
+    const margin = Math.max(0, Math.floor(document.documentElement.clientHeight / 2) - 1);
     observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         entry.target.classList.toggle('in-focus', entry.isIntersecting);
