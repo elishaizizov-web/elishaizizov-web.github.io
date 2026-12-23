@@ -321,3 +321,97 @@ body .clips figcaption a,body .eyebrow,body .market .category-card,body .market 
  @keyframes open-book{from{transform:scaleX(.06) skewY(16deg)}}
  @keyframes speak{0%,100%{transform:scaleY(1)}38%{transform:scaleY(.28)}70%{transform:scaleY(1.12)}}
 }
+
+/* Section rhythm comes from spacing, retaining outlines on controls. */
+body :is(footer,.brief,.facts,.facts p,.tile .art,.everyday-questions ul,.everyday-questions li,details,.questions .answer,.reading section,.guide-actions,.category-guidance,.category-guidance>div,.toc,.directory a,.wochenplan,.wochenplan li,.preview-topics li,.berachot-table,.market .page>section,.market .three article,.market #checkliste li,.chanukka-blessings article,th,td){border-block:0!important}
+body hr,.post .intro strong:before,.opening h1 span:after,.art:before,.art:after,.portrait-frame::before{display:none}
+body .signup{border-top:0}
+.end .brief{padding-bottom:18px}
+.continuum .portraitBand{padding:18px 0 52px}
+.continuum .portraitBand .pair{display:grid;grid-template-columns:33% 59%;gap:8%;align-items:center}
+.continuum .pair>div:not(.portrait-frame){padding:0}
+.continuum .facts{display:grid;gap:12px;margin:26px 0}
+.continuum .facts p{padding:0;line-height:1.48}
+.continuum .pair h2{margin-bottom:10px}
+@media(max-width:850px){
+ .continuum .portraitBand .pair{display:block;max-width:540px;margin:auto}
+ .continuum .pair>.portrait-frame{width:min(72%,25svh,260px);margin:0 auto 20px}
+ .continuum .facts{gap:10px;margin:18px 0 22px}
+ .continuum .portraitBand{padding:0 0 32px}
+ .continuum .pair h2{font-size:clamp(30px,8vw,40px)}
+}
+.continuum .portraitBand,.biography{overflow:hidden}
+.continuum .pair>.portrait-frame,.bio-story .bio-frame{position:relative;isolation:isolate;width:100%;margin:0;align-self:center;padding:0}
+.continuum .portrait-frame::before,.bio-frame::before{
+ content:"";display:block;position:absolute;inset:-8% -33% -3% -90%;z-index:-1;
+ background:url(mainufer.svg) center bottom / cover no-repeat,linear-gradient(115deg,#124b5c,#317272);
+ opacity:.66;pointer-events:none;
+ mask-image:linear-gradient(transparent,#000 38%,#000 85%,transparent),linear-gradient(90deg,transparent,black 25%,black 68%,transparent);
+ mask-composite:intersect
+}
+.continuum .portrait-frame::after{display:none}
+.continuum .portrait-frame img.bioimage,.bio-story .bio-frame img{
+ display:block;width:100%;height:auto;max-height:none;object-fit:contain;opacity:1;
+ mask-image:linear-gradient(transparent 0%,black 0%,black 81%,transparent 100%);
+}
+.continuum .portrait-frame img.bioimage,.bio-story .bio-frame img{mask-image:linear-gradient(black 80%,transparent),linear-gradient(90deg,black 86%,transparent);mask-composite:intersect}
+@media(max-width:850px){
+ .continuum .portraitBand .pair,.biography .bio-story{display:grid;grid-template-columns:48% 52%;grid-template-rows:1fr auto auto 1fr;gap:0;align-items:start;max-width:575px;margin:auto}
+ .continuum .pair>div:not(.portrait-frame),.bio-story .bio-text{display:contents}
+ .continuum .pair>.portrait-frame,.biography .bio-story figure{grid-area:1/2/5/3;width:110%;max-width:none;align-self:center;margin:0;padding:0}
+ .biography .bio-story .bio-frame{max-width:none}
+ .continuum .pair h2,.biography .bio-text h1{grid-area:2/1;position:relative;z-index:1;font-size:clamp(26px,7.8vw,44px);line-height:1.1;margin:0;text-wrap:pretty}
+ .continuum .pair>div>p:first-of-type,.biography .bio-location{grid-area:3/1;display:block;position:relative;z-index:1;font-size:clamp(14px,3.8vw,17px);margin:12px 0 0;letter-spacing:0}
+ .continuum .facts,.continuum .pair .pill,.biography .bio-text>p:not(.bio-location),.bio-path{grid-column:1/-1}
+ .continuum .pair .pill{justify-self:start}
+ .continuum .portrait-frame::before,.bio-frame::before{inset:-6% -32% -1% -126%;background-position:66% bottom;opacity:.52}
+ .continuum .facts{margin-top:16px}
+}
+@media(min-width:851px){
+ .continuum .portraitBand .pair{grid-template-columns:59% 33%}
+ .biography .bio-story{grid-template-columns:56% 36%}
+ .continuum .pair>.portrait-frame,.biography .bio-story figure{grid-column:2;grid-row:1}
+ .continuum .pair>div:not(.portrait-frame),.biography .bio-text{grid-column:1;grid-row:1}
+ .continuum .portrait-frame::before,.bio-frame::before{inset:-8% -90% -3% -33%}
+}
+@media(min-width:851px) and (prefers-reduced-motion:no-preference){
+ .continuum .portrait-frame.seen img,.bio-frame img{animation:portrait-arrive 1.15s cubic-bezier(.2,.7,.25,1) both;transform-origin:center bottom}
+ .bio-text{animation:appear .55s ease-out}
+ @keyframes portrait-arrive{from{transform:scale(.958);opacity:.83}to{transform:scale(1);opacity:1}}
+}
+@media(min-width:851px){
+ .continuum .portraitBand .wrap,.biography .bio-story{
+   width:88vw;margin-inline:8vw 4vw;
+ }
+ .biography .bio-story{margin-left:calc(50% - 42vw)}
+ .continuum .portraitBand .pair,.biography .bio-story{
+   grid-template-columns:minmax(0,1fr) 36vw;gap:3vw;align-items:center;
+ }
+ .continuum .pair>.portrait-frame,.biography .bio-story figure{
+   width:100%;max-width:none;padding:0;align-self:center;margin:0;
+ }
+ .continuum .portrait-frame::before,.biography .bio-frame::before{inset:-5% -34% -1% -52%;opacity:.58}
+ .continuum .pair>div:not(.portrait-frame),.biography .bio-text{z-index:1;position:relative}
+ .continuum .pair h2,.biography .bio-text h1{font-size:clamp(44px,4.75vw,102px);line-height:1.04;letter-spacing:-.05em;max-width:16ch}
+ .continuum .pair>div>p:first-of-type,.biography .bio-location{font-size:clamp(18px,1.42vw,32px);margin:1em 0}
+ .continuum .facts{font-size:clamp(17px,1.38vw,32px);gap:.68em;margin:1.3em 0 1.65em}
+ .continuum .pair .pill{font-size:clamp(16px,1.07vw,24px);padding:.8em 1.6em}
+ .biography .bio-text{font-size:clamp(17px,1.16vw,26px);line-height:1.54}
+ .biography .bio-path{font-size:clamp(16px,1.05vw,24px)}
+ .biography .bio-wrap{padding-top:2.6vw}
+ .continuum .portraitBand{padding-block:1vw 2vw}
+ .continuum .sea:not(.portraitBand) .wrap{width:84vw}
+}
+@media(min-width:851px){
+ .continuum .pair>div:not(.portrait-frame){padding-left:clamp(0px,calc(14vw - 130px),7vw)}
+ .continuum .pair h2{font-size:clamp(44px,5.1vw,105px)}
+ .continuum .facts{font-size:clamp(17px,1.52vw,33px)}
+ .biography .bio-frame::before{inset:-5% -31% -1% -26%}
+ .biography .mast .wrap,body:has(.biography) .mast .wrap{width:84vw}
+}
+@media(min-width:851px){
+ .continuum .portraitBand .wrap,.biography .bio-story{width:88vw;margin-right:0}
+ .continuum .portraitBand .wrap{margin-left:12vw}
+ .biography .bio-story{margin-left:calc(50% - 38vw)}
+ .continuum .portrait-frame img.bioimage,.biography .bio-frame img{mask-image:linear-gradient(black 83%,transparent);transform-origin:right bottom}
+}

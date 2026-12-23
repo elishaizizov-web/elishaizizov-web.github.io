@@ -17,7 +17,7 @@ if (['localhost','127.0.0.1','local.test'].includes(location.hostname)) {
 (() => {
  const root = document.querySelector('.opening');
  const still = matchMedia('(prefers-reduced-motion: reduce)');
- const groups = document.querySelectorAll('.start h2,.deck,.pair,.brandmain .band:has(.deck) h1,.letter,.continuum .sea:not(.portraitBand) .wrap,.continuum+.band .wrap,.clip-pair figure,.brief');
+ const groups = document.querySelectorAll('.start h2,.deck,.pair,.brandmain .band:has(.deck) h1,.letter,.continuum .sea:not(.portraitBand) .wrap,.continuum+.band .wrap,.clip-pair figure,.brief,.pair>.portrait-frame');
  let observer, frame;
  function paint(){
    frame=0;

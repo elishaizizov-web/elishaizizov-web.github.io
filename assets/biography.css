@@ -1,35 +1,24 @@
 .biography{background:linear-gradient(var(--navy),#0b2b40 60%,#0e3445);color:#faf7ef}
 .bio-wrap{width:min(1120px,100% - 40px);margin:auto;padding:14px 0 0}
 .bio-story figure{margin:0 auto 18px;width:min(100%,360px)}
-.bio-frame{position:relative;padding:6px;border:1px solid #e4c384;border-radius:22px;background:#102e41;box-shadow:0 12px 30px #030e1c4d}
-.bio-frame img{display:block;width:100%;height:clamp(246px,43svh,410px);object-fit:contain;object-position:center bottom;border-radius:16px;background:linear-gradient(140deg,#497d7e,#245460 60%,#153948)}
-.bio-frame:after{content:"";position:absolute;inset:6px;border:1px solid #f1d8a4b8;border-radius:16px;background:linear-gradient(transparent 90%,#153948)}
-.bio-story figcaption{position:relative;background:#112f40;color:#f6dfa9;width:fit-content;max-width:96%;margin:-5px auto 0;padding:7px 12px;border:1px solid #ba9961;font-size:14px;text-align:center;line-height:1.4;border-radius:6px}
 .bio-text{font-size:clamp(17px,1.05vw,19px);line-height:1.66}
 .bio-text h1{font-size:clamp(36px,5vw,60px);text-wrap:balance;letter-spacing:-.05em;line-height:1.07;color:inherit}
 .bio-text .bio-location{display:flex;gap:12px;align-items:center;color:#f5d28f;font-weight:600;letter-spacing:.045em;margin:12px 0 21px}
-.bio-location:before{content:"";width:36px;height:1px;background:currentColor}
 .bio-text>p+p{margin-top:16px}
 .bio-path{margin-top:25px;font-size:16px;color:#fff4db}
-.bio-path p{border-top:1px solid #dcb77194;padding:12px 0;line-height:1.5}
-.bio-path p:last-child{border-bottom:1px solid #dcb77194}
-.biography blockquote{margin:30px 0 22px;padding:24px 12px;color:var(--navy);background:#faf6ed;border:2px solid #d4ae6d;border-radius:14px;text-align:center;text-wrap:balance;font-size:clamp(24px,2.4vw,36px);line-height:1.36;letter-spacing:-.035em}
 .bio-actions{display:flex;justify-content:center;gap:10px}
 .bio-actions .pill{color:#fff7e2;background:transparent;text-align:center;padding:11px 8px;flex:1;max-width:300px;min-height:50px!important}
 .bio-actions .pill:first-child{background:#efd198;color:var(--navy)}
 .bio-actions .pill:hover{background:#fff8e9;color:var(--navy)}
-.biography aside{display:grid;grid-template-columns:24px 1fr;align-items:start;gap:4px 14px;padding:24px 0;margin-top:30px;border-block:1px solid #e6ca952f}
+.biography aside{display:grid;grid-template-columns:24px 1fr;align-items:start;gap:4px 14px;padding:24px 0;margin-top:30px;}
 .biography aside img{filter:brightness(0) invert(1);width:24px}
 .biography aside h2{color:#faf6ed;font-size:18px;line-height:1.35;letter-spacing:-.015em}
 .biography aside p{font-size:15px;color:#dce7ea;margin-top:4px}
 .biography aside a{display:inline-flex;align-items:center;min-height:44px;color:#ffdd9b;grid-column:2;font-weight:600;text-underline-offset:4px}
 @media(min-width:850px){
-.bio-story{display:grid;grid-template-columns:39% 54%;gap:7%;align-items:center}
+.bio-story{display:grid;grid-template-columns:36% 56%;gap:8%;align-items:center}
 .bio-story figure{margin:0;width:100%}
 .bio-wrap{padding-top:clamp(42px,4vw,66px)}
-.bio-frame img{height:auto}
-.bio-story figcaption{font-size:15px;padding:10px 19px}
-.biography blockquote{padding:36px 20px;margin-top:48px}
 .bio-actions{gap:20px}
 .biography aside{grid-template-columns:28px 1fr auto;align-items:center;padding:22px 4%;margin-top:38px}
 .biography aside a{grid-column:3}
@@ -37,8 +26,9 @@
 @media(max-width:849px){.bio-wrap{max-width:600px}.bio-story figure{max-width:calc(43svh * .9 + 12px)}}
 @media(max-width:849px){
 .bio-story figure{max-width:100%}
-.bio-frame{margin:auto;max-width:calc(clamp(246px,43svh,410px) * .6859375 + 14px)}
-.bio-frame img{height:auto}
-.bio-story figcaption{max-width:100%}
 .biography blockquote span{display:block}
 }
+.bio-story .bio-frame{max-width:min(100%,calc(25svh + 22px));margin:auto}
+.bio-path p{line-height:1.55;margin-top:12px}
+.biography blockquote{margin:38px auto 26px;color:#f6da9f;font-size:clamp(20px,1.45vw,25px);max-width:30em;line-height:1.5;text-align:center;letter-spacing:-.02em}
+@media(min-width:850px){.bio-story .bio-frame{max-width:100%}.bio-story{align-items:start}.bio-story figure{padding-top:6px}}
