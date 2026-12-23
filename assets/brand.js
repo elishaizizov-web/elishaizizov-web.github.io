@@ -1,14 +1,5 @@
-// Set only after configuring the CleverReach form, DOI and hosted confirmation page.
-const cleverReachAction = '';
-if (cleverReachAction) {
-  for (const form of document.querySelectorAll('.weekly')) {
-    form.action = cleverReachAction;
-    form.querySelector('fieldset').disabled = false;
-    form.querySelector('[role=status]').hidden = true;
-  }
-}
 // Local QA counters only. No identifiers, storage or outbound events.
-// Confirmed subscriptions are measured by CleverReach after double opt-in.
+
 if (['localhost','127.0.0.1','local.test'].includes(location.hostname)) {
   const counts = window.previewCounts = {guide:0, channel:0, inquiry:0};
   document.addEventListener('click', event => {
@@ -48,11 +39,11 @@ if (['localhost','127.0.0.1','local.test'].includes(location.hostname)) {
      for(const e of entries) if(e.isIntersecting){
        e.target.classList.add('seen');observer.unobserve(e.target);
      }
-   },{rootMargin:'0px 0px -3% 0px'});
+   },{rootMargin:'0px 0px 4% 0px'});
    groups.forEach(g=>{
      const items=g.matches('.deck')?g.children:g.matches('.pair')?g.querySelectorAll('img,h1,h2,.facts,.pill'):[g];
      Array.from(items).forEach((el,i)=>{
-       el.classList.add('rise');el.style.setProperty('--wait',Math.min(i,3)*95+'ms');observer.observe(el);
+       el.classList.add('rise');el.style.setProperty('--wait',Math.min(i,3)*40+'ms');observer.observe(el);
        el.addEventListener('focusin',()=>el.classList.add('seen'),{once:true});
      });
    });

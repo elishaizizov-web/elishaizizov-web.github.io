@@ -43,12 +43,15 @@
       viewer.addEventListener('close', () => {
         video.pause();
         clip.prepend(video);
+        video.controls = false;
         watch.hidden = false;
         watch.focus({preventScroll:true});
       });
     }
+    video.controls = false;
     watch.hidden = false;
     watch.addEventListener('click', async () => {
+      video.controls = true;
       watch.hidden = true;
       if (viewer) {
         viewer.append(video);
@@ -64,6 +67,7 @@
     video.addEventListener('ended', () => {
       if (viewer?.open) viewer.close();
       video.currentTime = 0;
+      video.controls = false;
       watch.hidden = false;
     });
   }
