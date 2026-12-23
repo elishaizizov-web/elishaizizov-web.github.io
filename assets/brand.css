@@ -415,3 +415,13 @@ body .signup{border-top:0}
  .biography .bio-story{margin-left:calc(50% - 38vw)}
  .continuum .portrait-frame img.bioimage,.biography .bio-frame img{mask-image:linear-gradient(black 83%,transparent);transform-origin:right bottom}
 }
+@media(max-width:850px){
+ .biography .bio-story figure,.continuum .pair>.portrait-frame{
+   width:calc(50vw + 3.846154%);max-width:none;justify-self:start
+ }
+ .biography .bio-frame img,.continuum .portrait-frame img.bioimage{
+   mask-image:linear-gradient(black 84%,transparent);transform-origin:right bottom
+ }
+ .biography .bio-story,.continuum .portraitBand .pair{max-width:none}
+ .biography .bio-wrap{max-width:none}
+}
